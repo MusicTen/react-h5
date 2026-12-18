@@ -6,7 +6,7 @@ import React, { Suspense, lazy } from 'react';
   但是这个组件有个缺点，目前只支持组件的加载，对于网络数据的请求，暂不支持
 */
 
-import { BrowserRouter as Router, Route, Redirect, Switch} from 'react-router-dom'
+import { BrowserRouter, HashRouter, Route, Redirect, Switch } from 'react-router-dom'
 /* 
   1 导入react-router-dom
   2 导入页面组件
@@ -27,6 +27,8 @@ const NotFound = lazy(() => import('./pages/NotFound'))
 const Test = lazy(() => import('./pages/Test'))
 const AA = lazy(() => import('./pages/AA'))
 const Address = lazy(() => import('./pages/Address'))
+
+const Router = process.env.REACT_APP_GITHUB_PAGES === 'true' ? HashRouter : BrowserRouter;
 
 function App() {
   return (

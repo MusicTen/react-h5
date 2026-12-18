@@ -10,7 +10,7 @@ const BMapGL = window.BMapGL
 
 export default class Map extends React.Component {
   componentDidMount() {
-    this.initMap()
+    if (BMapGL && BMapGL.Map) this.initMap()
   }
   initMap() {
     // 创建百度地图对象
@@ -25,7 +25,9 @@ export default class Map extends React.Component {
     return (
       <div className={style.map}>
         <NavHeader title="地图"></NavHeader>
-        <div id="container" className={style.container}></div>
+        <div id="container" className={style.container}>
+          {(!BMapGL || !BMapGL.Map) && <p role="status">地图暂时无法加载，请稍后刷新重试。</p>}
+        </div>
       </div>
     )
   }
