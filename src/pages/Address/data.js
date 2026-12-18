@@ -1,4 +1,4 @@
-export default [
+const addresses = [
   {
     label: '北京',
     value: '01',
@@ -106,3 +106,5 @@ export default [
     ]
   }
 ]
+
+export default addresses
