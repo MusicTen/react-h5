@@ -22,6 +22,7 @@ import Home from './pages/Home'
 */
 // import Map from './pages/Map' // 直接引入会导致css样式冲突问题
 const Map = lazy(() => import('./pages/Map')) // 组件异步加载
+const RentAdd = lazy(() => import('./pages/RentAdd'))
 const HooksDemo = lazy(() => import('./pages/HooksDemo'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 const Test = lazy(() => import('./pages/Test'))
@@ -38,6 +39,7 @@ function App() {
           <Switch>
             <Route exact path="/" render={() => <Redirect to="/home" />}></Route>
             <Route path="/home" component={Home}></Route>
+            <Route exact path="/rent/add" component={RentAdd} />
             <Route path="/map" component={Map}></Route>
             <Route exact path="/test" component={Test}></Route>
             <Route path="/test/:id" component={AA}></Route>

@@ -60,15 +60,30 @@ export default function HooksDemo() {
     useEffect()用来引入具有副作用的操作，最常见的就是向服务器请求数据
     以前，放在componentDidMount里面的代码，现在可以放在useEffect()
   */
-  const personId = 1
-  const [person, setPerson] = useState({})
+  const [person, setPerson] = useState(null)
+  const [loadFailed, setLoadFailed] = useState(false)
   useEffect(() => {
-    fetch(`https://swapi.co/api/people/${personId}/`)
-      .then(response => response.json())
-      .then(data => {
-        setPerson(data)
+    const controller = new AbortController()
+    const { signal } = controller
+    fetch(`${process.env.PUBLIC_URL}/data/person.json`, { signal })
+      .then(response => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        return response.json()
       })
-  }, [personId])
+      .then(data => {
+        const fields = [data.name, data.height, data.mass]
+        if (!fields.every(value => typeof value === 'string' && value.trim())) {
+          throw new Error('人物数据格式有误')
+        }
+        if (!signal.aborted) setPerson(data)
+      })
+      .catch(() => {
+        if (!signal.aborted) setLoadFailed(true)
+      })
+
+    // 离开页面时取消尚未完成的请求
+    return () => controller.abort()
+  }, [])
 
   // const [option, setOption] = useState({a: 1})
   // function handleOption() {
@@ -102,9 +117,15 @@ export default function HooksDemo() {
           <p>Count: {state.count}</p>
         </div>
         <div className="useEffect">
-          <p>You're viewing: {person.name}</p>
-          <p>Height: {person.height}</p>
-          <p>Mass: {person.mass}</p>
+          {person ? (
+            <>
+              <p>You're viewing: {person.name}</p>
+              <p>Height: {person.height}</p>
+              <p>Mass: {person.mass}</p>
+            </>
+          ) : (
+            <p role="status">{loadFailed ? '人物数据加载失败，请刷新重试' : '正在加载人物数据…'}</p>
+          )}
         </div>
         <div style={{backgroundColor: "skyblue", textAlign: 'center', padding: '10px 0'}}>
           <button onClick={() => { handleOption() }}>更改option</button>
